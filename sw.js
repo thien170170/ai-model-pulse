@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-model-pulse-shell-v1';
+const CACHE_NAME = 'ai-model-pulse-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',

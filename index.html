@@ -227,6 +227,19 @@ button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-colo
 .metric strong { display: block; font-size: 14px; }
 .metric span { font-size: 11px; color: var(--muted); }
 
+/* Glossary */
+.glossary-group { margin-bottom: 22px; }
+.glossary-group h3 { margin: 0 0 10px; font-size: 15px; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.glossary-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 13px 15px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 6px;
+}
+.glossary-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.glossary-term { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13.5px; font-weight: 700; color: var(--accent-text); }
+.glossary-alias { font-size: 11.5px; color: var(--muted); }
+.glossary-desc { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
 /* Empty & skeleton */
 .empty { text-align: center; padding: 42px 18px; background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
 .skeleton { background: var(--surface); border-radius: var(--radius); height: 168px; border: 1px solid var(--border); position: relative; overflow: hidden; }
@@ -274,6 +287,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     <button class="tab-btn" role="tab" id="tabNews" aria-selected="true" aria-controls="panelNews" type="button">Tin tức <span class="count-pill" id="newsCount">0</span></button>
     <button class="tab-btn" role="tab" id="tabTrend" aria-selected="false" aria-controls="panelTrend" type="button">Mô hình Trending <span class="count-pill" id="trendCount">0</span></button>
     <button class="tab-btn" role="tab" id="tabSaved" aria-selected="false" aria-controls="panelSaved" type="button">Đã lưu <span class="count-pill" id="savedCount">0</span></button>
+    <button class="tab-btn" role="tab" id="tabGlossary" aria-selected="false" aria-controls="panelGlossary" type="button">Thuật ngữ <span class="count-pill" id="glossaryCount">0</span></button>
   </nav>
 
   <div id="statusBanner" class="banner hidden" role="status" aria-live="polite"></div>
@@ -323,6 +337,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   <section id="panelTrend" role="tabpanel" aria-labelledby="tabTrend" class="hidden">
     <div class="results-bar">
       <span id="trendStatus">Mô hình AI đang nổi bật trên Hugging Face</span>
+      <button class="btn" id="openGlossaryFromTrend" type="button">📖 Giải thích thuật ngữ</button>
     </div>
     <div id="trendGrid" class="trend-grid"></div>
   </section>
@@ -333,6 +348,22 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       <button class="btn" id="clearSavedBtn" type="button">Xóa tất cả đã lưu</button>
     </div>
     <div id="savedGrid" class="news-grid"></div>
+  </section>
+
+  <section id="panelGlossary" role="tabpanel" aria-labelledby="tabGlossary" class="hidden">
+    <div class="toolbar">
+      <div class="search-row">
+        <label class="search-box">
+          <span class="hidden">Tìm thuật ngữ chuyên môn</span>
+          <input id="glossarySearch" type="search" placeholder="Tra nhanh thuật ngữ (ví dụ: GGUF, MoE, Apache-2.0, RAG, MCP, ASR)…" autocomplete="off">
+        </label>
+        <button id="clearGlossarySearch" class="btn" type="button">Xóa tìm kiếm</button>
+      </div>
+    </div>
+    <div class="results-bar">
+      <span id="glossaryStatus">Giải thích nhanh các thuật ngữ AI, chỉ số Hugging Face và giấy phép thường gặp</span>
+    </div>
+    <div id="glossaryContainer"></div>
   </section>
 
   <details class="sources">
@@ -354,6 +385,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     allNews: [],
     trending: [],
     digest: null,
+    glossary: [],
     sources: [],
     updated: '',
     hfStatus: '',
@@ -596,20 +628,63 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     renderNews();
     renderTrending();
     renderSaved();
+    renderGlossary();
     renderSources();
     $('updatedLabel').textContent = state.updated
       ? 'Cập nhật: ' + new Date(state.updated).toLocaleString('vi-VN')
       : 'Chưa có lần thu thập';
   }
 
+  function foldVi(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
+  }
+
+  function renderGlossary() {
+    const q = foldVi(($('glossarySearch') && $('glossarySearch').value) || '').trim();
+    const list = state.glossary || [];
+    const total = list.length;
+    $('glossaryCount').textContent = total;
+    if (!total) {
+      $('glossaryStatus').textContent = 'Chưa có dữ liệu trong sheet Thuật ngữ';
+      $('glossaryContainer').innerHTML = '<div class="empty"><strong>Chưa có thuật ngữ trong Google Sheets.</strong><p>Hãy bổ sung dữ liệu vào sheet Thuật ngữ rồi nhấn Làm mới.</p></div>';
+      return;
+    }
+    const groups = [];
+    const byGroup = Object.create(null);
+    list.forEach(it => {
+      if (q && !foldVi(it.term + ' ' + it.alias + ' ' + it.desc + ' ' + it.group).includes(q)) return;
+      const g = it.group || 'Thuật ngữ chung';
+      if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
+      byGroup[g].push(it);
+    });
+    const shown = groups.reduce((sum, g) => sum + byGroup[g].length, 0);
+    const html = groups.map(g => `<section class="glossary-group">
+      <h3>${esc(g)} <span class="count-pill">${byGroup[g].length}</span></h3>
+      <div class="glossary-grid">
+        ${byGroup[g].map(it => `<article class="glossary-card">
+          <div class="glossary-head">
+            <span class="glossary-term">${esc(it.term)}</span>
+            ${it.alias ? `<span class="glossary-alias">${esc(it.alias)}</span>` : ''}
+          </div>
+          <p class="glossary-desc">${esc(it.desc)}</p>
+        </article>`).join('')}
+      </div>
+    </section>`).join('');
+    $('glossaryStatus').textContent = q
+      ? `Tìm thấy ${shown} / ${total} thuật ngữ khớp từ khóa`
+      : `${total} thuật ngữ chuyên môn (đọc trực tiếp từ sheet Thuật ngữ)`;
+    $('glossaryContainer').innerHTML = html || '<div class="empty"><strong>Không tìm thấy thuật ngữ phù hợp.</strong><p>Thử từ khóa khác như LLM, GGUF, MoE, Apache hoặc RAG.</p></div>';
+  }
+
   function switchTab(tab) {
     state.tab = tab;
-    ['news', 'trend', 'saved'].forEach(t => {
+    ['news', 'trend', 'saved', 'glossary'].forEach(t => {
       const name = t.charAt(0).toUpperCase() + t.slice(1);
       $('tab' + name).setAttribute('aria-selected', String(t === tab));
       $('panel' + name).classList.toggle('hidden', t !== tab);
     });
     if (tab === 'saved') renderSaved();
+    if (tab === 'glossary') renderGlossary();
   }
 
   function toggleSave(id) {
@@ -644,6 +719,12 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       mode: cleanCell(data.digest.mode),
       items: Array.isArray(data.digest.items) ? data.digest.items.map(it => ({ text: cleanCell(it.text), time: cleanCell(it.time), url: cleanCell(it.url) })) : []
     } : null;
+    state.glossary = Array.isArray(data.glossary) ? data.glossary.map(it => ({
+      group: cleanCell(it.group),
+      term: cleanCell(it.term),
+      alias: cleanCell(it.alias),
+      desc: cleanCell(it.desc)
+    })) : [];
     state.sources = data.sources || [];
     state.updated = data.updated || '';
     state.hfStatus = data.hfStatus || '';
@@ -713,6 +794,14 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   $('tabNews').addEventListener('click', () => switchTab('news'));
   $('tabTrend').addEventListener('click', () => switchTab('trend'));
   $('tabSaved').addEventListener('click', () => switchTab('saved'));
+  $('tabGlossary').addEventListener('click', () => switchTab('glossary'));
+  $('openGlossaryFromTrend').addEventListener('click', () => switchTab('glossary'));
+  $('glossarySearch').addEventListener('input', renderGlossary);
+  $('clearGlossarySearch').addEventListener('click', () => {
+    $('glossarySearch').value = '';
+    renderGlossary();
+  });
+  renderGlossary();
 
   let searchTimer;
   $('searchInput').addEventListener('input', e => {

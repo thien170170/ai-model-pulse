@@ -157,18 +157,18 @@ button { cursor: pointer; }
 .digest-list::-webkit-scrollbar { display: none; }
 .digest-item {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 14px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
   padding: 6px 2px;
   border-bottom: 1px dashed color-mix(in srgb, var(--border) 65%, transparent);
 }
 .digest-item:last-child { border-bottom: none; }
-.digest-line { flex: 1; min-width: 0; }
+.digest-line { display: block; width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .digest-link { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 .digest-link:hover { color: var(--accent); text-decoration: underline; }
 .digest-time {
-  flex: 0 0 auto;
+  order: -1;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -614,18 +614,23 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       if (heading) return '<h3 class="digest-section">' + digestInline(heading[1]) + '</h3>';
       const bullet = value.match(/^[-*•]\s+(.+)$/);
       if (bullet) {
-        const meta = bullet[1].match(/\s+<!--amp:([\w-]{1,64}):(\S+)-->$/);
+        const meta = bullet[1].match(/\s+<!--amp:([\w-]{1,64}):([^\s|]+)(?:\|([^\s|]+))?-->$/);
         const body = meta ? bullet[1].slice(0, meta.index) : bullet[1];
         const title = body.match(/^\*\*([^*]+)\*\*/);
         const key = title ? digestTitleKey(title[1]) : '';
+        let stored = '';
+        if (meta && meta[3]) {
+          try { stored = decodeURIComponent(meta[3]); } catch (_) { stored = ''; }
+        }
+        const valid = u => u && safeUrl(u) && /^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(u) && !/[<>"'\x00-\x1f]/.test(u);
         const candidate = meta ? byId.get(meta[1]) : links.get(key);
-        const url = candidate && safeUrl(candidate) ? candidate : '';
+        const url = valid(stored) ? stored : valid(candidate) ? candidate : '';
         const text = '• ' + digestInline(body);
         const line = url
           ? '<a class="digest-line digest-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'
-          : '<span class="digest-line">' + text + '</span>';
+          : '<span class="digest-line">' + text + ' <small>Không có liên kết nguồn</small></span>';
         const time = (meta ? digestVietnamTime(meta[2]) : times.get(key)) || 'Không rõ giờ đăng';
-        return '<div class="digest-item" role="listitem">' + line + '<span class="digest-time" title="Giờ đăng bài gốc (giờ Việt Nam, UTC+7)">' + esc(time) + '</span></div>';
+        return '<div class="digest-item" role="listitem">' + '<span class="digest-time" title="Giờ đăng bài gốc (giờ Việt Nam, UTC+7)">' + esc(time) + '</span>' + line + '</div>';
       }
       const note = value.match(/^\*([^*].*)\*$/);
       return '<p class="digest-paragraph">' + (note ? '<em>' + digestInline(note[1]) + '</em>' : digestInline(value)) + '</p>';

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Model Pulse â€” Tin tá»©c mÃ´ hÃ¬nh AI</title>
+<title>AI Model Pulse — Tin tức mô hình AI</title>
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#f4f6fb">
 <link rel="manifest" href="./manifest.json">
@@ -195,7 +195,7 @@ button { cursor: pointer; }
   border: 1px solid var(--border); background: var(--bg); color: var(--text);
 }
 .search-box::before {
-  content: "ðŸ”"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  content: "🔍"; position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
   font-size: 14px; opacity: .7; pointer-events: none;
 }
 .select {
@@ -279,88 +279,88 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 </style>
 </head>
 <body>
-<a class="skip-link" href="#main">Bá» qua pháº§n Ä‘áº§u trang</a>
+<a class="skip-link" href="#main">Bỏ qua phần đầu trang</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="brand">
       <div class="logo" aria-hidden="true">AI</div>
       <div>
         <h1>AI Model Pulse</h1>
-        <p>Tá»•ng há»£p tin má»›i nháº¥t vá» cÃ¡c mÃ´ hÃ¬nh AI ná»•i báº­t</p>
+        <p>Tổng hợp tin mới nhất về các mô hình AI nổi bật</p>
       </div>
     </div>
     <div class="header-actions">
-      <span class="updated-label" id="updatedLabel">Äang táº£iâ€¦</span>
-      <button class="btn" id="refreshBtn" type="button" title="Táº£i láº¡i tin Ä‘Ã£ lÆ°u trong Google Sheets">â†» LÃ m má»›i</button>
-      <button class="btn" id="themeBtn" type="button" aria-label="Äá»•i giao diá»‡n sÃ¡ng/tá»‘i">ðŸŒ™ Tá»‘i</button>
+      <span class="updated-label" id="updatedLabel">Đang tải…</span>
+      <button class="btn" id="refreshBtn" type="button" title="Tải lại tin đã lưu trong Google Sheets">↻ Làm mới</button>
+      <button class="btn" id="themeBtn" type="button" aria-label="Đổi giao diện sáng/tối">🌙 Tối</button>
     </div>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <nav class="nav-tabs" role="tablist" aria-label="Khu vá»±c chÃ­nh">
-    <button class="tab-btn" role="tab" id="tabNews" aria-selected="true" aria-controls="panelNews" type="button">Tin tá»©c <span class="count-pill" id="newsCount">0</span></button>
-    <button class="tab-btn" role="tab" id="tabTrend" aria-selected="false" aria-controls="panelTrend" type="button">MÃ´ hÃ¬nh Trending <span class="count-pill" id="trendCount">0</span></button>
-    <button class="tab-btn" role="tab" id="tabSaved" aria-selected="false" aria-controls="panelSaved" type="button">ÄÃ£ lÆ°u <span class="count-pill" id="savedCount">0</span></button>
-    <button class="tab-btn" role="tab" id="tabGlossary" aria-selected="false" aria-controls="panelGlossary" type="button">Thuáº­t ngá»¯ <span class="count-pill" id="glossaryCount">0</span></button>
+  <nav class="nav-tabs" role="tablist" aria-label="Khu vực chính">
+    <button class="tab-btn" role="tab" id="tabNews" aria-selected="true" aria-controls="panelNews" type="button">Tin tức <span class="count-pill" id="newsCount">0</span></button>
+    <button class="tab-btn" role="tab" id="tabTrend" aria-selected="false" aria-controls="panelTrend" type="button">Mô hình Trending <span class="count-pill" id="trendCount">0</span></button>
+    <button class="tab-btn" role="tab" id="tabSaved" aria-selected="false" aria-controls="panelSaved" type="button">Đã lưu <span class="count-pill" id="savedCount">0</span></button>
+    <button class="tab-btn" role="tab" id="tabGlossary" aria-selected="false" aria-controls="panelGlossary" type="button">Thuật ngữ <span class="count-pill" id="glossaryCount">0</span></button>
   </nav>
 
   <div id="statusBanner" class="banner hidden" role="status" aria-live="polite"></div>
 
   <section id="panelNews" role="tabpanel" aria-labelledby="tabNews">
-    <article class="digest" id="digestCard" aria-label="Báº£n tin AI hÃ´m nay">
+    <article class="digest" id="digestCard" aria-label="Bản tin AI hôm nay">
       <div class="digest-head">
-        <h2 class="digest-title">ðŸ“° Báº£n tin AI hÃ´m nay</h2>
+        <h2 class="digest-title">📰 Bản tin AI hôm nay</h2>
         <div class="digest-meta" id="digestMeta"></div>
       </div>
-      <div class="digest-text digest-list" id="digestText" role="list">Äang táº£i báº£n tinâ€¦</div>
+      <div class="digest-text digest-list" id="digestText" role="list">Đang tải bản tin…</div>
     </article>
 
     <div class="toolbar">
       <div class="search-row">
         <label class="search-box">
-          <span class="hidden">TÃ¬m kiáº¿m tin tá»©c</span>
-          <input id="searchInput" type="search" placeholder="TÃ¬m theo mÃ´ hÃ¬nh, cÃ´ng ty, tá»« khÃ³a (vÃ­ dá»¥: Gemini, Claude, DeepSeek)â€¦" autocomplete="off">
+          <span class="hidden">Tìm kiếm tin tức</span>
+          <input id="searchInput" type="search" placeholder="Tìm theo mô hình, công ty, từ khóa (ví dụ: Gemini, Claude, DeepSeek)…" autocomplete="off">
         </label>
-        <select id="timeSelect" class="select" aria-label="Lá»c theo thá»i gian">
-          <option value="all">Má»i thá»i gian</option>
-          <option value="1">24 giá» qua</option>
-          <option value="7">7 ngÃ y qua</option>
-          <option value="30">30 ngÃ y qua</option>
+        <select id="timeSelect" class="select" aria-label="Lọc theo thời gian">
+          <option value="all">Mọi thời gian</option>
+          <option value="1">24 giờ qua</option>
+          <option value="7">7 ngày qua</option>
+          <option value="30">30 ngày qua</option>
         </select>
-        <button id="clearFilters" class="btn" type="button">XÃ³a bá»™ lá»c</button>
+        <button id="clearFilters" class="btn" type="button">Xóa bộ lọc</button>
       </div>
       <div class="filter-group">
-        <span class="filter-label">HÃ£ng AI:</span>
-        <div id="labChips" class="filter-group" style="margin-top:0" role="group" aria-label="Lá»c theo hÃ£ng AI"></div>
+        <span class="filter-label">Hãng AI:</span>
+        <div id="labChips" class="filter-group" style="margin-top:0" role="group" aria-label="Lọc theo hãng AI"></div>
       </div>
       <div class="filter-group">
-        <span class="filter-label">Chá»§ Ä‘á»:</span>
-        <div id="topicChips" class="filter-group" style="margin-top:0" role="group" aria-label="Lá»c theo chá»§ Ä‘á»"></div>
+        <span class="filter-label">Chủ đề:</span>
+        <div id="topicChips" class="filter-group" style="margin-top:0" role="group" aria-label="Lọc theo chủ đề"></div>
       </div>
     </div>
 
     <div class="results-bar">
-      <span id="resultsText">Äang táº£iâ€¦</span>
+      <span id="resultsText">Đang tải…</span>
     </div>
     <div id="newsGrid" class="news-grid" aria-live="polite"></div>
     <div class="more-wrap hidden" id="moreWrap">
-      <button class="btn primary" id="loadMoreBtn" type="button">Táº£i thÃªm tin</button>
+      <button class="btn primary" id="loadMoreBtn" type="button">Tải thêm tin</button>
     </div>
   </section>
 
   <section id="panelTrend" role="tabpanel" aria-labelledby="tabTrend" class="hidden">
     <div class="results-bar">
-      <span id="trendStatus">MÃ´ hÃ¬nh AI Ä‘ang ná»•i báº­t trÃªn Hugging Face</span>
-      <button class="btn" id="openGlossaryFromTrend" type="button">ðŸ“– Giáº£i thÃ­ch thuáº­t ngá»¯</button>
+      <span id="trendStatus">Mô hình AI đang nổi bật trên Hugging Face</span>
+      <button class="btn" id="openGlossaryFromTrend" type="button">📖 Giải thích thuật ngữ</button>
     </div>
     <div id="trendGrid" class="trend-grid"></div>
   </section>
 
   <section id="panelSaved" role="tabpanel" aria-labelledby="tabSaved" class="hidden">
     <div class="results-bar">
-      <span id="savedText">CÃ¡c bÃ i báº¡n Ä‘Ã£ lÆ°u trÃªn thiáº¿t bá»‹ nÃ y</span>
-      <button class="btn" id="clearSavedBtn" type="button">XÃ³a táº¥t cáº£ Ä‘Ã£ lÆ°u</button>
+      <span id="savedText">Các bài bạn đã lưu trên thiết bị này</span>
+      <button class="btn" id="clearSavedBtn" type="button">Xóa tất cả đã lưu</button>
     </div>
     <div id="savedGrid" class="news-grid"></div>
   </section>
@@ -369,25 +369,25 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     <div class="toolbar">
       <div class="search-row">
         <label class="search-box">
-          <span class="hidden">TÃ¬m thuáº­t ngá»¯ chuyÃªn mÃ´n</span>
-          <input id="glossarySearch" type="search" placeholder="Tra nhanh thuáº­t ngá»¯ (vÃ­ dá»¥: GGUF, MoE, Apache-2.0, RAG, MCP, ASR)â€¦" autocomplete="off">
+          <span class="hidden">Tìm thuật ngữ chuyên môn</span>
+          <input id="glossarySearch" type="search" placeholder="Tra nhanh thuật ngữ (ví dụ: GGUF, MoE, Apache-2.0, RAG, MCP, ASR)…" autocomplete="off">
         </label>
-        <button id="clearGlossarySearch" class="btn" type="button">XÃ³a tÃ¬m kiáº¿m</button>
+        <button id="clearGlossarySearch" class="btn" type="button">Xóa tìm kiếm</button>
       </div>
     </div>
     <div class="results-bar">
-      <span id="glossaryStatus">Giáº£i thÃ­ch nhanh cÃ¡c thuáº­t ngá»¯ AI, chá»‰ sá»‘ Hugging Face vÃ  giáº¥y phÃ©p thÆ°á»ng gáº·p</span>
+      <span id="glossaryStatus">Giải thích nhanh các thuật ngữ AI, chỉ số Hugging Face và giấy phép thường gặp</span>
     </div>
     <div id="glossaryContainer"></div>
   </section>
 
   <details class="sources">
-    <summary>Tráº¡ng thÃ¡i cÃ¡c nguá»“n tin Ä‘ang báº­t</summary>
+    <summary>Trạng thái các nguồn tin đang bật</summary>
     <ul class="source-list" id="sourceList"></ul>
   </details>
 
   <footer>
-    AI Model Pulse Â· Dá»¯ liá»‡u tá»« Tin AI vÃ  Báº£n tin Markdown Â· Ná»™i dung biÃªn táº­p bá»Ÿi AI cÃ³ thá»ƒ cáº§n Ä‘á»‘i chiáº¿u vá»›i bÃ i gá»‘c.
+    AI Model Pulse · Dữ liệu từ Tin AI và Bản tin Markdown · Nội dung biên tập bởi AI có thể cần đối chiếu với bài gốc.
   </footer>
 </main>
 
@@ -437,17 +437,17 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     const t = Date.parse(iso);
     if (!Number.isFinite(t)) return '';
     const diff = Date.now() - t;
-    if (diff < 60000) return 'Vá»«a xong';
-    if (diff < 3600000) return Math.floor(diff / 60000) + ' phÃºt trÆ°á»›c';
-    if (diff < 86400000) return Math.floor(diff / 3600000) + ' giá» trÆ°á»›c';
-    if (diff < 7 * 86400000) return Math.floor(diff / 86400000) + ' ngÃ y trÆ°á»›c';
+    if (diff < 60000) return 'Vừa xong';
+    if (diff < 3600000) return Math.floor(diff / 60000) + ' phút trước';
+    if (diff < 86400000) return Math.floor(diff / 3600000) + ' giờ trước';
+    if (diff < 7 * 86400000) return Math.floor(diff / 86400000) + ' ngày trước';
     const d = new Date(t);
     return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
   function modeBadge(mode) {
-    if (mode === 'Gemini') return '<span class="badge ok">âœ¦ Gemini biÃªn táº­p</span>';
-    if (mode === 'Dá»‹ch mÃ´ táº£ RSS') return '<span class="badge">Dá»‹ch tá»« RSS</span>';
-    if (mode === 'TrÃ­ch dáº«n RSS') return '<span class="badge neutral">TrÃ­ch dáº«n RSS</span>';
+    if (mode === 'Gemini') return '<span class="badge ok">✦ Gemini biên tập</span>';
+    if (mode === 'Dịch mô tả RSS') return '<span class="badge">Dịch từ RSS</span>';
+    if (mode === 'Trích dẫn RSS') return '<span class="badge neutral">Trích dẫn RSS</span>';
     return '<span class="badge neutral">' + esc(mode || 'RSS') + '</span>';
   }
 
@@ -473,8 +473,8 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   document.querySelector('meta[name="color-scheme"]').setAttribute('content', scheme);
   document.querySelector('meta[name="theme-color"]').setAttribute('content', background);
     const btn = $('themeBtn');
-    btn.textContent = theme === 'dark' ? 'â˜€ï¸ SÃ¡ng' : 'ðŸŒ™ Tá»‘i';
-    btn.setAttribute('aria-label', theme === 'dark' ? 'Chuyá»ƒn sang giao diá»‡n sÃ¡ng' : 'Chuyá»ƒn sang giao diá»‡n tá»‘i');
+    btn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
   }
 
   function setBanner(text, cls) {
@@ -486,21 +486,21 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   function renderSkeleton() {
     $('newsGrid').innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton" aria-hidden="true"></div>').join('');
-    $('resultsText').textContent = 'Äang táº£i tin tá»« Google Sheetsâ€¦';
+    $('resultsText').textContent = 'Đang tải tin từ Google Sheets…';
   }
 
   function renderChips() {
     const labs = ['all', ...Array.from(new Set(state.allNews.flatMap(n => Array.isArray(n.labs) ? n.labs.filter(Boolean) : []))).sort()];
     $('labChips').innerHTML = labs.map(l => {
-      const label = l === 'all' ? 'Táº¥t cáº£' : String(l);
-      return `<button type="button" class="chip" data-lab="${esc(l)}" aria-label="Lá»c theo hÃ£ng AI: ${esc(label)}" aria-pressed="${state.lab === l}">${esc(label)}</button>`;
+      const label = l === 'all' ? 'Tất cả' : String(l);
+      return `<button type="button" class="chip" data-lab="${esc(l)}" aria-label="Lọc theo hãng AI: ${esc(label)}" aria-pressed="${state.lab === l}">${esc(label)}</button>`;
     }).join('');
 
     const topicValues = state.topics && state.topics.length ? state.topics : Array.from(new Set(state.allNews.map(n => n.topic).filter(Boolean)));
     const topics = ['all', ...topicValues.filter(Boolean)];
     $('topicChips').innerHTML = topics.map(t => {
-      const label = t === 'all' ? 'Táº¥t cáº£' : String(t);
-      return `<button type="button" class="chip" data-topic="${esc(t)}" aria-label="Lá»c theo chá»§ Ä‘á»: ${esc(label)}" aria-pressed="${state.topic === t}">${esc(label)}</button>`;
+      const label = t === 'all' ? 'Tất cả' : String(t);
+      return `<button type="button" class="chip" data-topic="${esc(t)}" aria-label="Lọc theo chủ đề: ${esc(label)}" aria-pressed="${state.topic === t}">${esc(label)}</button>`;
     }).join('');
   }
 
@@ -532,30 +532,30 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
         <span title="${esc(n.date)}">${esc(timeAgo(n.date))}</span>
       </div>
       <h2>${esc(n.title)}</h2>
-      <p>${esc(n.summary || 'Nguá»“n chá»‰ cung cáº¥p tiÃªu Ä‘á». Má»Ÿ bÃ i gá»‘c Ä‘á»ƒ Ä‘á»c chi tiáº¿t.')}</p>
+      <p>${esc(n.summary || 'Nguồn chỉ cung cấp tiêu đề. Mở bài gốc để đọc chi tiết.')}</p>
       <div class="tag-row">
         ${labs}
         <span class="badge neutral">${esc(n.topic || '')}</span>
         ${modeBadge(n.mode)}
       </div>
       <div class="card-footer">
-        <button class="icon-btn" type="button" data-save="${esc(n.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Bá» lÆ°u bÃ i nÃ y' : 'LÆ°u bÃ i nÃ y'}" title="${saved ? 'Bá» lÆ°u' : 'LÆ°u Ä‘á»c sau'}">${saved ? 'â˜…' : 'â˜†'}</button>
-        <a class="read-link" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer nofollow">Äá»c bÃ i gá»‘c â†—</a>
+        <button class="icon-btn" type="button" data-save="${esc(n.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Bỏ lưu bài này' : 'Lưu bài này'}" title="${saved ? 'Bỏ lưu' : 'Lưu đọc sau'}">${saved ? '★' : '☆'}</button>
+        <a class="read-link" href="${esc(n.url)}" target="_blank" rel="noopener noreferrer nofollow">Đọc bài gốc ↗</a>
       </div>
     </article>`;
   }
 
   function renderNews() {
     if (state.allNews.length === 0) {
-      $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>ChÆ°a cÃ³ tin nÃ o trong Google Sheets.</strong><p>HÃ£y cháº¡y syncLatestAiNewsFirstFormat Ä‘á»ƒ cáº­p nháº­t sheet Tin AI.</p></div>';
-      $('resultsText').textContent = '0 tin phÃ¹ há»£p';
+      $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Chưa có tin nào trong Google Sheets.</strong><p>Hãy chạy syncLatestAiNewsFirstFormat để cập nhật sheet Tin AI.</p></div>';
+      $('resultsText').textContent = '0 tin phù hợp';
       $('moreWrap').classList.add('hidden');
       return;
     }
     const filtered = getFiltered();
-    $('resultsText').textContent = `Hiá»ƒn thá»‹ ${Math.min(filtered.length, state.limit)} / ${filtered.length} tin phÃ¹ há»£p (tá»•ng ${state.allNews.length})`;
+    $('resultsText').textContent = `Hiển thị ${Math.min(filtered.length, state.limit)} / ${filtered.length} tin phù hợp (tổng ${state.allNews.length})`;
     if (!filtered.length) {
-      $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>KhÃ´ng tÃ¬m tháº¥y tin phÃ¹ há»£p.</strong><p>HÃ£y thá»­ xÃ³a bá»™ lá»c hoáº·c Ä‘á»•i tá»« khÃ³a tÃ¬m kiáº¿m.</p></div>';
+      $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Không tìm thấy tin phù hợp.</strong><p>Hãy thử xóa bộ lọc hoặc đổi từ khóa tìm kiếm.</p></div>';
       $('moreWrap').classList.add('hidden');
       return;
     }
@@ -563,7 +563,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     $('moreWrap').classList.toggle('hidden', filtered.length <= state.limit);
   }
 
-  // Escape trÆ°á»›c khi thÃªm cÃ¡c tháº» Markdown Ä‘Æ°á»£c cho phÃ©p; khÃ´ng chÃ¨n HTML tá»« Sheet.
+  // Escape trước khi thêm các thẻ Markdown được cho phép; không chèn HTML từ Sheet.
   function digestInline(text) {
     return esc(text).replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
   }
@@ -591,7 +591,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       const key = digestTitleKey(item.title);
       const url = String(item.url || '').trim();
       if (!key || !safeUrl(url)) continue;
-      // KhÃ´ng chá»n nháº§m bÃ i khi cÃ³ nhiá»u URL dÃ¹ng chung tiÃªu Ä‘á».
+      // Không chọn nhầm bài khi có nhiều URL dùng chung tiêu đề.
       links.set(key, links.has(key) && links.get(key) !== url ? '' : url);
     }
     return links;
@@ -605,11 +605,11 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       if (!value) return '';
       const heading = value.match(/^#{1,6}\s+(.+)$/);
       if (heading) return '<h3 class="digest-section">' + digestInline(heading[1]) + '</h3>';
-      const bullet = value.match(/^[-*â€¢]\s+(.+)$/);
+      const bullet = value.match(/^[-*•]\s+(.+)$/);
       if (bullet) {
         const title = bullet[1].match(/^\*\*([^*]+)\*\*/);
         const url = title && links.get(digestTitleKey(title[1]));
-        const text = 'â€¢ ' + digestInline(bullet[1]);
+        const text = '• ' + digestInline(bullet[1]);
         const line = url
           ? '<a class="digest-line digest-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'
           : '<span class="digest-line">' + text + '</span>';
@@ -626,26 +626,26 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     const box = $('digestText');
     if (d && d.format === 'markdown' && d.text) {
       $('digestMeta').innerHTML = (d.date ? '<span>' + esc(d.date) + '</span>' : '') +
-        (d.count ? '<span>Â· ' + Number(d.count) + ' tin</span>' : '') + '<span>Â· Báº£n tin Markdown</span>';
+        (d.count ? '<span>· ' + Number(d.count) + ' tin</span>' : '') + '<span>· Bản tin Markdown</span>';
       box.style.maxHeight = '560px';
       box.innerHTML = renderDigestMarkdown(d.text, state.allNews);
       return;
     }
     const items = d && Array.isArray(d.items) && d.items.length
       ? d.items
-      : (d && d.text ? d.text.split('\n').map(s => s.replace(/^[\sâ€¢\-*]+/, '').trim()).filter(Boolean).map(text => ({ text, time: '' })) : []);
+      : (d && d.text ? d.text.split('\n').map(s => s.replace(/^[\s•\-*]+/, '').trim()).filter(Boolean).map(text => ({ text, time: '' })) : []);
     $('digestMeta').innerHTML = d && items.length
-      ? `<span>${esc(d.date)}</span><span>Â· ${items.length} tin</span>${modeBadge(d.mode)}`
-      : '<span class="badge neutral">ChÆ°a cÃ³ báº£n tin</span>';
+      ? `<span>${esc(d.date)}</span><span>· ${items.length} tin</span>${modeBadge(d.mode)}`
+      : '<span class="badge neutral">Chưa có bản tin</span>';
     if (!items.length) {
       box.style.maxHeight = '';
-      box.textContent = 'ChÆ°a cÃ³ ná»™i dung trong sheet Báº£n tin Markdown. Quáº£n trá»‹ viÃªn cáº§n cháº¡y syncLatestAiNewsFirstFormat Ä‘á»ƒ táº¡o báº£n tin.';
+      box.textContent = 'Chưa có nội dung trong sheet Bản tin Markdown. Quản trị viên cần chạy syncLatestAiNewsFirstFormat để tạo bản tin.';
       return;
     }
     box.innerHTML = items.map(it => {
       const content = it.url && safeUrl(it.url)
-        ? `<a class="digest-line digest-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">â€¢ ${esc(it.text)}</a>`
-        : `<span class="digest-line">â€¢ ${esc(it.text)}</span>`;
+        ? `<a class="digest-line digest-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">• ${esc(it.text)}</a>`
+        : `<span class="digest-line">• ${esc(it.text)}</span>`;
       return `<div class="digest-item" role="listitem">${content}${it.time ? `<span class="digest-time">${esc(it.time)}</span>` : ''}</div>`;
     }).join('');
     const rowsEl = box.querySelectorAll('.digest-item');
@@ -658,9 +658,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   }
 
   function renderTrending() {
-    $('trendStatus').textContent = state.hfStatus || 'MÃ´ hÃ¬nh AI Ä‘ang ná»•i báº­t trÃªn Hugging Face';
+    $('trendStatus').textContent = state.hfStatus || 'Mô hình AI đang nổi bật trên Hugging Face';
     if (!state.trending.length) {
-      $('trendGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">ChÆ°a cÃ³ dá»¯ liá»‡u xu hÆ°á»›ng tá»« Hugging Face. Sáº½ Ä‘Æ°á»£c lÃ m má»›i trong láº§n thu tháº­p tá»›i.</div>';
+      $('trendGrid').innerHTML = '<div class="empty" style="grid-column:1/-1">Chưa có dữ liệu xu hướng từ Hugging Face. Sẽ được làm mới trong lần thu thập tới.</div>';
       return;
     }
     $('trendGrid').innerHTML = state.trending.map((m, idx) => {
@@ -668,26 +668,26 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       return `<article class="trend-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
           <span class="trend-rank">#${idx + 1}</span>
-          <span class="badge neutral">${esc(m.license || 'ChÆ°a rÃµ')}</span>
+          <span class="badge neutral">${esc(m.license || 'Chưa rõ')}</span>
         </div>
         <div class="trend-name">${esc(m.id)}</div>
         <div class="tag-row"><span class="badge">${esc(m.pipeline || 'model')}</span></div>
         <div class="metrics">
-          <div class="metric"><strong>${formatNum(m.downloads)}</strong><span>LÆ°á»£t táº£i</span></div>
-          <div class="metric"><strong>${formatNum(m.likes)}</strong><span>LÆ°á»£t thÃ­ch</span></div>
-          <div class="metric"><strong>${formatNum(m.score)}</strong><span>Xu hÆ°á»›ng</span></div>
+          <div class="metric"><strong>${formatNum(m.downloads)}</strong><span>Lượt tải</span></div>
+          <div class="metric"><strong>${formatNum(m.likes)}</strong><span>Lượt thích</span></div>
+          <div class="metric"><strong>${formatNum(m.score)}</strong><span>Xu hướng</span></div>
         </div>
-        <a class="read-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Xem trÃªn Hugging Face â†—</a>
+        <a class="read-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">Xem trên Hugging Face ↗</a>
       </article>`;
     }).join('');
   }
 
   function renderSaved() {
     $('savedCount').textContent = state.saved.length;
-    $('savedText').textContent = `ÄÃ£ lÆ°u ${state.saved.length} bÃ i trÃªn thiáº¿t bá»‹ nÃ y`;
+    $('savedText').textContent = `Đã lưu ${state.saved.length} bài trên thiết bị này`;
     $('clearSavedBtn').disabled = state.saved.length === 0;
     if (!state.saved.length) {
-      $('savedGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>ChÆ°a cÃ³ bÃ i nÃ o Ä‘Æ°á»£c lÆ°u.</strong><p>Nháº¥n biá»ƒu tÆ°á»£ng â˜† trÃªn tháº» tin tá»©c Ä‘á»ƒ lÆ°u Ä‘á»c sau.</p></div>';
+      $('savedGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Chưa có bài nào được lưu.</strong><p>Nhấn biểu tượng ☆ trên thẻ tin tức để lưu đọc sau.</p></div>';
       return;
     }
     $('savedGrid').innerHTML = state.saved.map(cardHtml).join('');
@@ -695,12 +695,12 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   function renderSources() {
     if (!state.sources.length) {
-      $('sourceList').innerHTML = '<li>ChÆ°a cÃ³ nguá»“n tin trong Google Sheets.</li>';
+      $('sourceList').innerHTML = '<li>Chưa có nguồn tin trong Google Sheets.</li>';
       return;
     }
     $('sourceList').innerHTML = state.sources.map(s => {
-      const isOk = /^ÄÃ£ Ä‘á»c/.test(s.status || '');
-      return `<li><strong>${esc(s.name)}</strong><small>${esc(s.status || 'ChÆ°a kiá»ƒm tra')}</small><small>${s.time ? 'Láº§n kiá»ƒm tra: ' + esc(s.time.slice(0, 16).replace('T', ' ')) + ' UTC' : ''}</small></li>`;
+      const isOk = /^Đã đọc/.test(s.status || '');
+      return `<li><strong>${esc(s.name)}</strong><small>${esc(s.status || 'Chưa kiểm tra')}</small><small>${s.time ? 'Lần kiểm tra: ' + esc(s.time.slice(0, 16).replace('T', ' ')) + ' UTC' : ''}</small></li>`;
     }).join('');
   }
 
@@ -715,12 +715,12 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     renderGlossary();
     renderSources();
     $('updatedLabel').textContent = state.updated
-      ? 'Cáº­p nháº­t: ' + new Date(state.updated).toLocaleString('vi-VN')
-      : 'ChÆ°a cÃ³ láº§n thu tháº­p';
+      ? 'Cập nhật: ' + new Date(state.updated).toLocaleString('vi-VN')
+      : 'Chưa có lần thu thập';
   }
 
   function foldVi(s) {
-    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/Ä‘/g, 'd');
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/đ/g, 'd');
   }
 
   function renderGlossary() {
@@ -729,15 +729,15 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     const total = list.length;
     $('glossaryCount').textContent = total;
     if (!total) {
-      $('glossaryStatus').textContent = 'ChÆ°a cÃ³ dá»¯ liá»‡u trong sheet Thuáº­t ngá»¯';
-      $('glossaryContainer').innerHTML = '<div class="empty"><strong>ChÆ°a cÃ³ thuáº­t ngá»¯ trong Google Sheets.</strong><p>HÃ£y bá»• sung dá»¯ liá»‡u vÃ o sheet Thuáº­t ngá»¯ rá»“i nháº¥n LÃ m má»›i.</p></div>';
+      $('glossaryStatus').textContent = 'Chưa có dữ liệu trong sheet Thuật ngữ';
+      $('glossaryContainer').innerHTML = '<div class="empty"><strong>Chưa có thuật ngữ trong Google Sheets.</strong><p>Hãy bổ sung dữ liệu vào sheet Thuật ngữ rồi nhấn Làm mới.</p></div>';
       return;
     }
     const groups = [];
     const byGroup = Object.create(null);
     list.forEach(it => {
       if (q && !foldVi(it.term + ' ' + it.alias + ' ' + it.desc + ' ' + it.group).includes(q)) return;
-      const g = it.group || 'Thuáº­t ngá»¯ chung';
+      const g = it.group || 'Thuật ngữ chung';
       if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
       byGroup[g].push(it);
     });
@@ -755,9 +755,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       </div>
     </section>`).join('');
     $('glossaryStatus').textContent = q
-      ? `TÃ¬m tháº¥y ${shown} / ${total} thuáº­t ngá»¯ khá»›p tá»« khÃ³a`
-      : `${total} thuáº­t ngá»¯ chuyÃªn mÃ´n (Ä‘á»c trá»±c tiáº¿p tá»« sheet Thuáº­t ngá»¯)`;
-    $('glossaryContainer').innerHTML = html || '<div class="empty"><strong>KhÃ´ng tÃ¬m tháº¥y thuáº­t ngá»¯ phÃ¹ há»£p.</strong><p>Thá»­ tá»« khÃ³a khÃ¡c nhÆ° LLM, GGUF, MoE, Apache hoáº·c RAG.</p></div>';
+      ? `Tìm thấy ${shown} / ${total} thuật ngữ khớp từ khóa`
+      : `${total} thuật ngữ chuyên môn (đọc trực tiếp từ sheet Thuật ngữ)`;
+    $('glossaryContainer').innerHTML = html || '<div class="empty"><strong>Không tìm thấy thuật ngữ phù hợp.</strong><p>Thử từ khóa khác như LLM, GGUF, MoE, Apache hoặc RAG.</p></div>';
   }
 
   function switchTab(tab) {
@@ -791,22 +791,22 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     state.loading = true;
     const btn = $('refreshBtn');
     btn.disabled = true;
-    btn.textContent = 'â³ Äang táº£iâ€¦';
+    btn.textContent = '⏳ Đang tải…';
     if (manual) {
-      // Chá»‰ táº£i láº¡i dá»¯ liá»‡u Ä‘Ã£ lÆ°u trong Sheet; khÃ´ng Ä‘á»ƒ ngÆ°á»i truy cáº­p kÃ­ch hoáº¡t thu tháº­p/Gemini.
-      setBanner('Äang táº£i láº¡i dá»¯ liá»‡u Ä‘Ã£ lÆ°u trong Google Sheetsâ€¦', '');
+      // Chỉ tải lại dữ liệu đã lưu trong Sheet; không để người truy cập kích hoạt thu thập/Gemini.
+      setBanner('Đang tải lại dữ liệu đã lưu trong Google Sheets…', '');
     }
     const endpoint = "https://script.google.com/macros/s/AKfycby4ux8ZHOtknX6204wg6HMfsvpduLrd9fHyyyd8c71td-WWaOIWSSVtqxIMQ5oThbf4/exec?api=dashboard";
     fetch(endpoint, { cache: 'no-store', credentials: 'omit' })
       .then(response => {
-        if (!response.ok) throw new Error('MÃ¡y chá»§ tráº£ vá» HTTP ' + response.status);
+        if (!response.ok) throw new Error('Máy chủ trả về HTTP ' + response.status);
         return response.json();
       })
       .then(data => {
-        if (!data || !Array.isArray(data.news)) throw new Error('Dá»¯ liá»‡u tráº£ vá» khÃ´ng Ä‘Ãºng Ä‘á»‹nh dáº¡ng');
+        if (!data || !Array.isArray(data.news)) throw new Error('Dữ liệu trả về không đúng định dạng');
         state.loading = false;
         btn.disabled = false;
-        btn.textContent = 'â†» LÃ m má»›i';
+        btn.textContent = '↻ Làm mới';
         state.allNews = (data.news || []).map((n, index) => ({
           ...n,
           id: n.id || n.url || ('news-' + index),
@@ -836,9 +836,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
           state.topics = Array.from(new Set(state.allNews.map(n => n.topic).filter(Boolean)));
         }
         if (state.allNews.length === 0) {
-          setBanner('ChÆ°a cÃ³ tin trong sheet Tin AI. Quáº£n trá»‹ viÃªn cÃ³ thá»ƒ cháº¡y syncLatestAiNewsFirstFormat Ä‘á»ƒ thu tháº­p tin.', 'warn');
+          setBanner('Chưa có tin trong sheet Tin AI. Quản trị viên có thể chạy syncLatestAiNewsFirstFormat để thu thập tin.', 'warn');
         } else if (manual) {
-          setBanner('ÄÃ£ táº£i láº¡i dá»¯ liá»‡u tá»« Google Sheets lÃºc ' + new Date().toLocaleTimeString('vi-VN') + '.', 'ok');
+          setBanner('Đã tải lại dữ liệu từ Google Sheets lúc ' + new Date().toLocaleTimeString('vi-VN') + '.', 'ok');
         } else {
           setBanner('');
         }
@@ -847,11 +847,11 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       .catch(err => {
         state.loading = false;
         btn.disabled = false;
-        btn.textContent = 'â†» LÃ m má»›i';
-        setBanner('KhÃ´ng táº£i Ä‘Æ°á»£c dá»¯ liá»‡u: ' + (err && err.message ? err.message : 'Lá»—i káº¿t ná»‘i'), 'warn');
-        $('resultsText').textContent = 'Lá»—i táº£i dá»¯ liá»‡u';
+        btn.textContent = '↻ Làm mới';
+        setBanner('Không tải được dữ liệu: ' + (err && err.message ? err.message : 'Lỗi kết nối'), 'warn');
+        $('resultsText').textContent = 'Lỗi tải dữ liệu';
         if (!state.allNews.length) {
-          $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>KhÃ´ng thá»ƒ táº£i tin tá»« Google Sheets.</strong><p>Vui lÃ²ng thá»­ láº¡i báº±ng nÃºt LÃ m má»›i.</p></div>';
+          $('newsGrid').innerHTML = '<div class="empty" style="grid-column:1/-1"><strong>Không thể tải tin từ Google Sheets.</strong><p>Vui lòng thử lại bằng nút Làm mới.</p></div>';
         }
       });
   }
@@ -934,7 +934,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   $('savedGrid').addEventListener('click', handleSaveClick);
   $('clearSavedBtn').addEventListener('click', () => {
     if (!state.saved.length) return;
-    if (confirm('XÃ³a táº¥t cáº£ bÃ i Ä‘Ã£ lÆ°u trÃªn thiáº¿t bá»‹ nÃ y?')) {
+    if (confirm('Xóa tất cả bài đã lưu trên thiết bị này?')) {
       state.saved = [];
       saveSaved();
       renderNews();
@@ -944,7 +944,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   if ('serviceWorker' in navigator && window.isSecureContext) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => registration.update()).catch(err => console.warn('KhÃ´ng báº­t Ä‘Æ°á»£c bá»™ nhá»› ngoáº¡i tuyáº¿n:', err));
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => registration.update()).catch(err => console.warn('Không bật được bộ nhớ ngoại tuyến:', err));
     });
   }
   loadData(false);

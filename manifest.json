@@ -1,7 +1,7 @@
 {
-  "name": "AI Model Pulse â€” Tin mÃ´ hÃ¬nh AI",
+  "name": "AI Model Pulse — Tin mô hình AI",
   "short_name": "AI Pulse",
-  "description": "Tá»•ng há»£p tin má»›i nháº¥t vá» cÃ¡c mÃ´ hÃ¬nh AI ná»•i báº­t, cáº­p nháº­t tá»± Ä‘á»™ng tá»« Google Sheets.",
+  "description": "Tổng hợp tin mới nhất về các mô hình AI nổi bật, cập nhật tự động từ Google Sheets.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

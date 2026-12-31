@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Model Pulse — Tin tức mô hình AI</title>
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  let theme;
+  try { theme = localStorage.getItem('amp_theme'); } catch (_) {}
+  if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
 <style>
 :root {
+  color-scheme: light;
   --bg: #f4f6fb;
   --surface: #ffffff;
   --surface-2: #eef2f9;
@@ -23,6 +33,7 @@
   --radius: 16px;
 }
 [data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b1220;
   --surface: #121c2e;
   --surface-2: #1a2840;
@@ -39,7 +50,8 @@
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--bg); }
+:where(button, a, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 body {
   margin: 0;
   background: var(--bg);
@@ -100,7 +112,7 @@ button { cursor: pointer; }
 .count-pill {
   background: var(--surface-2); color: var(--text); font-size: 11px; padding: 1px 7px; border-radius: 999px; font-weight: 700;
 }
-.tab-btn[aria-selected="true"] .count-pill { background: rgba(255,255,255,.22); color: var(--bg); }
+.tab-btn[aria-selected="true"] .count-pill { background: var(--surface-2); color: var(--text); }
 
 /* Notice / status banner */
 .banner {
@@ -364,7 +376,6 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   <footer>
     AI Model Pulse · Dữ liệu từ Tin AI và Bản tin Markdown · Nội dung biên tập bởi AI có thể cần đối chiếu với bài gốc.
-    <a href="https://script.google.com/macros/s/AKfycby4ux8ZHOtknX6204wg6HMfsvpduLrd9fHyyyd8c71td-WWaOIWSSVtqxIMQ5oThbf4/exec" target="_blank" rel="noopener noreferrer">Mở bản Google Apps Script</a>
   </footer>
 </main>
 
@@ -428,16 +439,23 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     return '<span class="badge neutral">' + esc(mode || 'RSS') + '</span>';
   }
 
+  const themeMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  let themePreference = null;
   function initTheme() {
-    const saved = (function () { try { return localStorage.getItem('amp_theme'); } catch (e) { return null; } })();
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = saved || (prefersDark ? 'dark' : 'light');
-    applyTheme(theme);
+    try {
+      const saved = localStorage.getItem('amp_theme');
+      if (saved === 'light' || saved === 'dark') themePreference = saved;
+    } catch (_) {}
+    applyTheme(themePreference || (themeMedia && themeMedia.matches ? 'dark' : 'light'));
+    const onSystemChange = e => { if (!themePreference) applyTheme(e.matches ? 'dark' : 'light'); };
+    if (themeMedia && themeMedia.addEventListener) themeMedia.addEventListener('change', onSystemChange);
+    else if (themeMedia && themeMedia.addListener) themeMedia.addListener(onSystemChange);
   }
   function applyTheme(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    $('themeBtn').textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
-    try { localStorage.setItem('amp_theme', theme); } catch (e) {}
+    const btn = $('themeBtn');
+    btn.textContent = theme === 'dark' ? '☀️ Sáng' : '🌙 Tối';
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối');
   }
 
   function setBanner(text, cls) {
@@ -826,7 +844,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   $('themeBtn').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme');
-    applyTheme(cur === 'dark' ? 'light' : 'dark');
+    themePreference = cur === 'dark' ? 'light' : 'dark';
+    applyTheme(themePreference);
+    try { localStorage.setItem('amp_theme', themePreference); } catch (_) {}
   });
   $('refreshBtn').addEventListener('click', () => loadData(true));
   $('tabNews').addEventListener('click', () => switchTab('news'));

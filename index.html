@@ -572,14 +572,20 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     return String(text || '').normalize('NFC').trim().replace(/:\s*$/, '').replace(/\s+/g, ' ').toLocaleLowerCase('vi');
   }
 
+  function digestVietnamTime(value) {
+    if (!/Z$|[+-]\d{2}:?\d{2}$/i.test(String(value || ''))) return '';
+    const date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return '';
+    return new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric', hourCycle: 'h23' }).format(date);
+  }
+
   function digestSourceTimes(news) {
     const times = new Map();
     for (const item of news) {
       const key = digestTitleKey(item.title);
       if (!key) continue;
-      const date = new Date(item.date || '');
-      if (isNaN(date.getTime())) continue;
-      const time = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
+      const time = digestVietnamTime(item.date);
+      if (!time) continue;
       times.set(key, times.has(key) && times.get(key) !== time ? '' : time);
     }
     return times;
@@ -600,6 +606,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
   function renderDigestMarkdown(text, news) {
     const links = digestLinksByTitle(news);
     const times = digestSourceTimes(news);
+    const byId = new Map(news.filter(item => item.id).map(item => [String(item.id), item.url]));
     return String(text || '').split(/\r?\n/).map(line => {
       const value = line.trim();
       if (!value) return '';
@@ -607,14 +614,18 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
       if (heading) return '<h3 class="digest-section">' + digestInline(heading[1]) + '</h3>';
       const bullet = value.match(/^[-*•]\s+(.+)$/);
       if (bullet) {
-        const title = bullet[1].match(/^\*\*([^*]+)\*\*/);
-        const url = title && links.get(digestTitleKey(title[1]));
-        const text = '• ' + digestInline(bullet[1]);
+        const meta = bullet[1].match(/\s+<!--amp:([\w-]{1,64}):(\S+)-->$/);
+        const body = meta ? bullet[1].slice(0, meta.index) : bullet[1];
+        const title = body.match(/^\*\*([^*]+)\*\*/);
+        const key = title ? digestTitleKey(title[1]) : '';
+        const candidate = meta ? byId.get(meta[1]) : links.get(key);
+        const url = candidate && safeUrl(candidate) ? candidate : '';
+        const text = '• ' + digestInline(body);
         const line = url
           ? '<a class="digest-line digest-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'
           : '<span class="digest-line">' + text + '</span>';
-        const time = title && times.get(digestTitleKey(title[1]));
-        return '<div class="digest-item" role="listitem">' + line + (time ? '<span class="digest-time">' + esc(time) + '</span>' : '') + '</div>';
+        const time = (meta ? digestVietnamTime(meta[2]) : times.get(key)) || 'Không rõ giờ đăng';
+        return '<div class="digest-item" role="listitem">' + line + '<span class="digest-time" title="Giờ đăng bài gốc (giờ Việt Nam, UTC+7)">' + esc(time) + '</span></div>';
       }
       const note = value.match(/^\*([^*].*)\*$/);
       return '<p class="digest-paragraph">' + (note ? '<em>' + digestInline(note[1]) + '</em>' : digestInline(value)) + '</p>';

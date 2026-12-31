@@ -535,6 +535,19 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
     return String(text || '').normalize('NFC').trim().replace(/:\s*$/, '').replace(/\s+/g, ' ').toLocaleLowerCase('vi');
   }
 
+  function digestSourceTimes(news) {
+    const times = new Map();
+    for (const item of news) {
+      const key = digestTitleKey(item.title);
+      if (!key) continue;
+      const date = new Date(item.date || '');
+      if (isNaN(date.getTime())) continue;
+      const time = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
+      times.set(key, times.has(key) && times.get(key) !== time ? '' : time);
+    }
+    return times;
+  }
+
   function digestLinksByTitle(news) {
     const links = new Map();
     for (const item of news) {
@@ -549,6 +562,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
 
   function renderDigestMarkdown(text, news) {
     const links = digestLinksByTitle(news);
+    const times = digestSourceTimes(news);
     return String(text || '').split(/\r?\n/).map(line => {
       const value = line.trim();
       if (!value) return '';
@@ -562,7 +576,8 @@ footer { text-align: center; color: var(--muted); font-size: 12px; padding: 26px
         const line = url
           ? '<a class="digest-line digest-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>'
           : '<span class="digest-line">' + text + '</span>';
-        return '<div class="digest-item" role="listitem">' + line + '</div>';
+        const time = title && times.get(digestTitleKey(title[1]));
+        return '<div class="digest-item" role="listitem">' + line + (time ? '<span class="digest-time">' + esc(time) + '</span>' : '') + '</div>';
       }
       const note = value.match(/^\*([^*].*)\*$/);
       return '<p class="digest-paragraph">' + (note ? '<em>' + digestInline(note[1]) + '</em>' : digestInline(value)) + '</p>';

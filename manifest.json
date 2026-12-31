@@ -1,13 +1,13 @@
 {
-  "name": "AI Model Pulse — Tin mô hình AI",
+  "name": "AI Model Pulse â€” Tin mÃ´ hÃ¬nh AI",
   "short_name": "AI Pulse",
-  "description": "Tổng hợp tin mới nhất về các mô hình AI nổi bật, cập nhật tự động từ Google Sheets.",
+  "description": "Tá»•ng há»£p tin má»›i nháº¥t vá» cÃ¡c mÃ´ hÃ¬nh AI ná»•i báº­t, cáº­p nháº­t tá»± Ä‘á»™ng tá»« Google Sheets.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#f4f6fb",
-  "theme_color": "#0b6e99",
+  "theme_color": "#f4f6fb",
   "lang": "vi",
   "icons": [
     {
